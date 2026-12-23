@@ -1,0 +1,52 @@
+/* The printed page. Kerning and joined letters are off so that text in the PDF lands exactly where it does here. */
+.rs { position: relative; color: #22262e; font-family: var(--rs-font); font-kerning: none; font-variant-ligatures: none; font-feature-settings: 'kern' 0, 'liga' 0, 'clig' 0, 'calt' 0; text-align: left; letter-spacing: 0; text-rendering: geometricPrecision; -webkit-text-size-adjust: 100%; }
+.rs * { margin: 0; padding: 0; box-sizing: border-box; border: 0 solid; }
+.rs a { color: inherit; text-decoration: none; }
+.rs b, .rs h1, .rs h2, .rs h3, .rs-strong { font-weight: 700; }
+.rs p, .rs-li, .rs h1, .rs h3 { overflow-wrap: anywhere; }
+.rs-measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; height: 0; overflow: hidden; }
+.rs-measure [data-col] > div, .rs-col > div { display: flow-root; }
+.rs-slot { position: relative; }
+.rs-page { position: relative; overflow: hidden; background: #fff; transform-origin: 0 0; }
+.rs-col { position: absolute; }
+.rs-side { position: absolute; top: 0; bottom: 0; background-color: var(--rs-wash); }
+.rs[data-pick] .rs-page [data-section] { cursor: pointer; }
+.rs[data-pick] .rs-col > [data-section]:hover, .rs[data-pick] .rs-head:hover { box-shadow: 0 0 0 5px rgb(15 107 92 / 0.09); background-color: rgb(15 107 92 / 0.06); }
+
+.rs-head { display: flex; align-items: center; gap: 18px; padding-bottom: 6px; }
+.rs-who { flex: 1; min-width: 0; }
+.rs-head h1 { font-size: 2.35em; line-height: 1.15; color: var(--rs-accent); }
+.rs-head h1[data-ghost] { opacity: 0.3; }
+.rs-headline { font-size: 1.15em; margin-top: 2px; }
+.rs-contacts { margin-top: 6px; font-size: 0.95em; }
+.rs-contact { display: inline-block; max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rs-sep { color: #8b919c; }
+.rs-photo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex: none; }
+.rs-photo-side { display: block; width: 118px; height: 118px; margin: 0 auto 4px; }
+.rs-head[data-kind='center'] { text-align: center; }
+.rs-head[data-kind='center'] h1 { letter-spacing: 0.03em; }
+.rs-head[data-kind='rule'] { border-bottom: 2px solid var(--rs-accent); padding-bottom: 10px; }
+.rs-head[data-kind='band'], .rs-head[data-kind='tint'] { padding: calc(var(--rs-pad) * 0.75) var(--rs-pad); }
+.rs-head[data-kind='band'] { background-color: var(--rs-accent); color: #fff; }
+.rs-head[data-kind='band'] h1, .rs-head[data-kind='band'] .rs-sep { color: #fff; }
+.rs-head[data-kind='tint'] { background-color: var(--rs-wash); }
+
+.rs-h { font-size: 1.18em; line-height: 1.3; color: var(--rs-accent); padding-bottom: 5px !important; }
+.rs-h span { display: block; }
+.rs[data-heading='line'] .rs-h span { border-bottom: 1px solid var(--rs-rule); padding-bottom: 2px; }
+.rs[data-heading='bar'] .rs-h span { border-left: 4px solid var(--rs-accent); padding-left: 9px; }
+.rs[data-heading='fill'] .rs-h span { background-color: var(--rs-wash); padding: 3px 9px; }
+.rs[data-heading='centered'] .rs-h { text-align: center; }
+.rs[data-heading='centered'] .rs-h span { border-bottom: 1px solid var(--rs-rule); padding-bottom: 3px; }
+.rs-row { display: flex; align-items: baseline; gap: 14px; justify-content: space-between; }
+.rs-row h3 { font-size: 1.05em; flex: 1; min-width: 0; }
+.rs-date { white-space: nowrap; font-size: 0.95em; color: #555b67; }
+.rs-org { color: #444a55; }
+.rs-li { display: flex; gap: 7px; }
+.rs-li > :first-child { flex: none; color: var(--rs-accent); }
+.rs-li > :last-child { flex: 1; min-width: 0; }
+.rs-links { display: flex; flex-wrap: wrap; gap: 0 16px; color: var(--rs-accent); overflow-wrap: anywhere; }
+.rs-stack > div { overflow-wrap: anywhere; padding-bottom: 3px; }
+.rs-chips { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 3px; }
+.rs-chips span { background-color: var(--rs-wash); border-radius: 4px; padding: 1px 7px; }
+.rs-side ~ .rs-col .rs-chips span { background-color: #fff; }
