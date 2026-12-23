@@ -135,7 +135,7 @@ export const isList = (k: SectionKey): k is ListKey => k in LISTS
 export const SKILL_GROUPS: Record<SkillGroup, { label: string; plain: string }> = {
   technical: { label: 'Technical', plain: 'Technical skills' }, programming: { label: 'Programming', plain: 'Programming languages' }, frameworks: { label: 'Frameworks', plain: 'Frameworks and libraries' },
   databases: { label: 'Databases', plain: 'Databases' }, tools: { label: 'Tools', plain: 'Tools and software' }, soft: { label: 'Soft Skills', plain: 'People skills' },
-  spoken: { label: 'Languages', plain: 'Languages you speak' }, industry: { label: 'Industry Knowledge', plain: 'Skills from your field' },
+  spoken: { label: 'Languages', plain: 'Languages you speak' }, industry: { label: 'Industry Knowledge', plain: 'Skills from your field' }, other: { label: 'Additional', plain: 'Other skills' },
 }
 
 export const PERSONAS: Record<Persona, { label: string; note: string; order: SectionKey[]; template: string }> = {

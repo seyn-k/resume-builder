@@ -62,7 +62,7 @@ export function ResumeDashboard() {
                     <button className="icon" title="Version for one job" aria-label={`Make a job version of ${r.name}`} onClick={() => setDialog({ job: r })}><Target size={17} /></button><button className="icon hover:!text-bad" title="Delete" aria-label={`Delete ${r.name}`} onClick={() => void deleteResume(r).catch(failed)}><Trash2 size={17} /></button></div>
                 </motion.li>
               })}</AnimatePresence></ul>}
-        {!!list?.length && <p className="mt-10 text-[15px] text-soft">Your resumes are private. <DeleteEverything /></p>}
+        {!!list?.length && <div className="mt-10 text-[15px] text-soft">Your resumes are private. <DeleteEverything /></div>}
       </main>
       {dialog === 'import' && <ImportDialog onClose={close} />}{dialog === 'examples' && <ExamplesDialog onClose={close} />}{typeof dialog === 'object' && 'rename' in dialog && <NameDialog r={dialog.rename} onClose={close} />}{typeof dialog === 'object' && 'job' in dialog && <JobCopyDialog r={dialog.job} onClose={close} />}</>
   )

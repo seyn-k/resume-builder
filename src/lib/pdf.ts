@@ -93,6 +93,8 @@ export async function makePdf(resume: Resume): Promise<{ bytes: Uint8Array; page
         if (back && e !== el) box(at.left, at.top, at.width, at.height, back, parseFloat(st.borderRadius) || 0)
         const under = parseFloat(st.borderBottomWidth), side = parseFloat(st.borderLeftWidth)
         if (under) box(at.left, at.bottom - under, at.width, under, colour(st.borderBottomColor)!)
+        const over = parseFloat(st.borderTopWidth)
+        if (over) box(at.left, at.top, at.width, over, colour(st.borderTopColor)!)
         if (side) box(at.left, at.top, side, at.height, colour(st.borderLeftColor)!)
         if (e instanceof HTMLImageElement) {
           if (e.naturalWidth) page.drawImage(await doc.embedPng(roundPhoto(e, at.width)), { x: (at.left - origin.left) * K, y: H - (at.bottom - origin.top) * K, width: at.width * K, height: at.height * K })

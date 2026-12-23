@@ -83,10 +83,10 @@ export function ResumeBuilder({ id, start }: { id: string; start?: string }) {
     <div className="relative flex h-dvh flex-col overflow-hidden">
       <header className="flex h-14 shrink-0 items-center gap-1 border-b border-line bg-white px-2 sm:px-3">
         <a href="#/dashboard" className="icon" aria-label="Back to my resumes"><ArrowLeft size={20} /></a>
-        <input key={r.id} aria-label="Resume name" defaultValue={r.name} maxLength={80} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== r.name) edit((x) => { x.name = v }); else e.target.value = r.name }} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className="min-w-0 max-w-64 grow truncate rounded-lg border border-transparent bg-transparent px-2 py-1.5 font-semibold hover:border-line focus:border-green focus:outline-none" />
-        <span role="status" className={`mr-auto px-1 text-sm max-sm:hidden ${save === 'failed' ? 'font-semibold text-bad' : 'text-soft'}`}>{says}</span>
-        <button className="icon" aria-label="Undo" title="Undo (Ctrl+Z)" disabled={!canUndo} onClick={undo}><Undo2 size={19} /></button><button className="icon" aria-label="Redo" title="Redo (Ctrl+Y)" disabled={!canRedo} onClick={redo}><Redo2 size={19} /></button>
-        <span className="mx-1 max-sm:hidden"><AccountButton /></span><button className="btn btn-main btn-small" onClick={() => setExporting(true)}><Download size={16} />Download</button>
+        <div className="mr-auto min-w-0 grow sm:flex sm:items-center"><input key={r.id} aria-label="Resume name" defaultValue={r.name} maxLength={80} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== r.name) edit((x) => { x.name = v }); else e.target.value = r.name }} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className="w-full min-w-0 truncate rounded-lg border border-transparent bg-transparent px-2 py-0.5 font-semibold hover:border-line focus:border-green focus:outline-none sm:max-w-64 sm:py-1.5" />
+        <span role="status" className={`block px-2 text-[12.5px] leading-tight sm:px-1 sm:text-sm ${save === 'failed' ? 'font-semibold text-bad' : 'text-soft'}`}>{says}</span></div>
+        <button className="icon max-lg:hidden" aria-label="Undo" title="Undo (Ctrl+Z)" disabled={!canUndo} onClick={undo}><Undo2 size={19} /></button><button className="icon max-lg:hidden" aria-label="Redo" title="Redo (Ctrl+Y)" disabled={!canRedo} onClick={redo}><Redo2 size={19} /></button>
+        <span className="mx-1 max-sm:hidden"><AccountButton /></span><span className="sm:hidden"><AccountButton icon /></span><button className="btn btn-main btn-small" onClick={() => setExporting(true)}><Download size={16} /><span className="max-[400px]:sr-only">Download</span></button>
       </header>
       <div className="grid min-h-0 grow lg:grid-cols-[minmax(420px,1fr)_minmax(0,1.15fr)]">
         <div className={`flex min-h-0 min-w-0 flex-col border-r border-line ${view === 'preview' ? 'max-lg:hidden' : ''}`}>
@@ -97,7 +97,7 @@ export function ResumeBuilder({ id, start }: { id: string; start?: string }) {
         </div>
         <div className={`min-h-0 min-w-0 ${view === 'edit' ? 'max-lg:hidden' : ''}`}><LiveResumePreview resume={r} info={info} onInfo={setInfo} onPick={jump} /></div>
       </div>
-      <nav className="grid shrink-0 grid-cols-2 border-t border-line bg-white lg:hidden" aria-label="View">{(['edit', 'preview'] as const).map((v) => <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={`flex min-h-13 items-center justify-center gap-2 font-semibold ${view === v ? 'bg-wash text-green' : 'text-soft'}`}>{v === 'edit' ? <PenLine size={18} /> : <Eye size={18} />}{v === 'edit' ? 'Edit' : 'Preview'}</button>)}</nav>
+      <nav className="grid shrink-0 grid-cols-[auto_auto_1fr_1fr] items-center border-t border-line bg-white lg:hidden" aria-label="View"><button className="icon mx-1" aria-label="Undo" disabled={!canUndo} onClick={undo}><Undo2 size={19} /></button><button className="icon mr-1" aria-label="Redo" disabled={!canRedo} onClick={redo}><Redo2 size={19} /></button>{(['edit', 'preview'] as const).map((v) => <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={`flex min-h-13 items-center justify-center gap-2 font-semibold ${view === v ? 'bg-wash text-green' : 'text-soft'}`}>{v === 'edit' ? <PenLine size={18} /> : <Eye size={18} />}{v === 'edit' ? 'Edit' : 'Preview'}</button>)}</nav>
       {exporting && <ExportManager resume={r} onClose={() => setExporting(false)} />}
     </div>
   )

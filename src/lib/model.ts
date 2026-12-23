@@ -3,7 +3,10 @@ import type { Item, ListKey, Resume, SectionKey, SkillGroup } from '../types'
 
 /** What actually gets printed. The page, the PDF, the Word file and the checker all read this, so they always agree. */
 export interface Link { text: string; href: string }
-export interface Entry { id: string; title: string; org: string; place: string; dates: string; notes: string[]; bullets: string[]; links: Link[] }
+export interface Entry { id: string; title: string; org: string; place: string; dates: string; notes: string[]; bullets: string[]; links: Link[]
+  /** Parts that come straight from one box in the form, so they can be typed over on the page. */
+  titleParts?: { parts: { text: string; field: string }[]; by: string }; boxes: { org?: string; place?: string }
+}
 export type Block = { key: SectionKey; title: string; newPage: boolean } & (
   | { type: 'text'; paragraphs: string[] }
   | { type: 'skills'; groups: { label: string; items: string[] }[] }
@@ -37,12 +40,17 @@ function range(key: ListKey, i: Item) {
 export const isBlank = (i: Item) => Object.entries(i).every(([k, v]) => k === 'id' || k === 'level' || k === 'kind' || !v?.trim())
 
 export function toEntry(key: ListKey, i: Item): Entry {
-  const title = key === 'education' ? join([i.title, i.field], i.title && /\b(class|grade)\b|\d+(th|st|nd|rd)/i.test(i.title) ? ', ' : ' in ') : i.title ?? ''
+  const by = i.title && /\b(class|grade)\b|\d+(th|st|nd|rd)/i.test(i.title) ? ', ' : ' in '
+  const title = key === 'education' ? join([i.title, i.field], by) : i.title ?? ''
+  const parts = [{ text: i.title?.trim() ?? '', field: 'title' }, ...(key === 'education' ? [{ text: i.field?.trim() ?? '', field: 'field' }] : [])].filter((x) => x.text)
+  const joined = key === 'references' || key === 'memberships', kind = key === 'experience' && i.kind !== 'Full-time' ? i.kind : ''
   return {
     id: i.id,
-    title: key === 'references' || key === 'memberships' ? title : title || LISTS[key].one.replace(/^./, (c) => c.toUpperCase()),
-    org: key === 'references' || key === 'memberships' ? join([i.role, i.org], ', ') : key === 'projects' ? i.tech ?? '' : i.org ?? '',
-    place: join([i.place, key === 'experience' && i.kind !== 'Full-time' ? i.kind : ''], ' · '),
+    titleParts: parts.length ? { parts, by } : undefined,
+    boxes: { org: joined ? undefined : key === 'projects' ? 'tech' : 'org', place: kind ? undefined : 'place' },
+    title: joined ? title : title || LISTS[key].one.replace(/^./, (c) => c.toUpperCase()),
+    org: joined ? join([i.role, i.org], ', ') : key === 'projects' ? i.tech ?? '' : i.org ?? '',
+    place: join([i.place, kind], ' · '),
     dates: range(key, i),
     notes: [i.grade && (/[a-z]{3}/i.test(i.grade) ? i.grade : `Grade: ${i.grade}`), i.coursework && `Relevant coursework: ${i.coursework}`, i.authors && `Authors: ${i.authors}`, i.credential && `Certificate number: ${i.credential}`, i.contact].filter((x): x is string => !!x?.trim()),
     bullets: lines(i.bullets),

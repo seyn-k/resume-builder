@@ -104,7 +104,7 @@ function SkillsManager({ resume }: { resume: Resume }) {
   const hits = q.trim() ? SKILLS.filter((s) => !has(all, s.name) && [s.name, ...s.aliases].some((n) => n.toLowerCase().startsWith(q.trim().toLowerCase()))).slice(0, 7) : []
   const add = (raw: string, group?: SkillGroup) => {
     const names = raw.split(',').map((s) => s.trim()).filter(Boolean)
-    edit((r) => { for (const n of names) { const k = canonical(n), name = k?.name ?? n; if (!has(Object.values(r.data.skills).flat(), name)) r.data.skills[group ?? (to === 'auto' ? k?.group ?? 'technical' : to)].push(name) } })
+    edit((r) => { for (const n of names) { const k = canonical(n), name = k?.name ?? n; if (!has(Object.values(r.data.skills).flat(), name)) r.data.skills[group ?? (to === 'auto' ? k?.group ?? 'other' : to)].push(name) } })
     setQ('')
   }
   return (

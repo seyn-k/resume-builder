@@ -1,7 +1,7 @@
 import type { SkillGroup } from '../types'
 
 /** Known skills, with other ways people write them. "~" marks everyday words that should not be re-spelled inside a sentence. */
-const RAW: Record<Exclude<SkillGroup, 'spoken'>, string> = {
+const RAW: Record<Exclude<SkillGroup, 'spoken' | 'other'>, string> = {
   programming: 'JavaScript=js|TypeScript=ts|Python=python3|Java|C++=cpp|C#=csharp|~C|PHP|Ruby|~Go=golang|~Swift|Kotlin|~R|SQL|HTML=html5|CSS=css3|~Scratch|Dart|~Rust|MATLAB|Bash=shell scripting',
   frameworks: 'React=reactjs,react.js|Angular=angularjs|Vue=vuejs,vue.js|Next.js=nextjs|Node.js=nodejs,node js|~Express=expressjs,express.js|Django|~Flask|~Spring Boot=springboot|Laravel|Bootstrap|Tailwind CSS=tailwind|jQuery|React Native|Flutter|pandas|NumPy|scikit-learn=sklearn|TensorFlow|PyTorch|.NET=dotnet',
   databases: 'MySQL|PostgreSQL=postgres|MongoDB=mongo|SQLite|~Oracle|Redis|Firebase|Supabase|SQL Server=mssql|DynamoDB',

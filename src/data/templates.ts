@@ -20,8 +20,12 @@ export interface Template {
   name: string
   note: string
   best: string
-  header: 'center' | 'left' | 'band' | 'split' | 'tint' | 'rule'
+  header: 'center' | 'left' | 'band' | 'split' | 'tint' | 'rule' | 'ledger' | 'stripe'
   caps: boolean
+  /** Small spaced capitals for section headings. */
+  small?: boolean
+  /** Where headings or dates sit: headings in a left margin, or dates in one. Ignored when there is a side column. */
+  margin?: 'heads' | 'dates'
   /** Skills as small rounded labels instead of lines of text. */
   chips: boolean
   /** Whether screening software can read it from top to bottom without guessing. */
@@ -32,17 +36,17 @@ const look = (font: FontKey, accent: string, heading: HeadingStyle, more: Partia
 
 export const TEMPLATES: Record<TemplateKey, Template> = {
   classic: { key: 'classic', group: 'ats', name: 'Classic Professional', note: 'Centred name, clear lines, no surprises.', best: 'Banks, government and large companies', header: 'center', caps: true, chips: false, simple: true, design: look('source-serif-4', '#1f2937', 'line') },
-  minimal: { key: 'minimal', group: 'ats', name: 'Modern Minimal', note: 'Light, open and easy to scan.', best: 'Technology and startup jobs', header: 'left', caps: false, chips: false, simple: true, design: look('source-sans-3', '#1d4e89', 'plain', { gap: 18, size: 11 }) },
-  corporate: { key: 'corporate', group: 'ats', name: 'Corporate', note: 'Compact and orderly, with room for detail.', best: 'Finance, operations and consulting', header: 'rule', caps: true, chips: false, simple: true, design: look('libre-franklin', '#0c5f7a', 'line', { size: 9.5, gap: 13, margin: 15 }) },
-  executive: { key: 'executive', group: 'ats', name: 'Clean Executive', note: 'Quiet and confident, with generous space.', best: 'Managers and senior roles', header: 'left', caps: false, chips: false, simple: true, design: look('eb-garamond', '#7a2e3a', 'line', { size: 12, gap: 18, margin: 20 }) },
+  minimal: { key: 'minimal', group: 'ats', name: 'Modern Minimal', note: 'Light, open, with small spaced headings.', best: 'Technology and startup jobs', header: 'left', caps: false, small: true, chips: false, simple: true, design: look('source-sans-3', '#1d4e89', 'plain', { gap: 17, size: 10.5 }) },
+  corporate: { key: 'corporate', group: 'ats', name: 'Corporate', note: 'Contact details across from your name.', best: 'Finance, operations and consulting', header: 'split', caps: true, chips: false, simple: true, design: look('libre-franklin', '#0c5f7a', 'line', { size: 9.5, gap: 13, margin: 15 }) },
+  executive: { key: 'executive', group: 'ats', name: 'Clean Executive', note: 'Contact details framed by two fine lines.', best: 'Managers and senior roles', header: 'ledger', caps: false, chips: false, simple: true, design: look('eb-garamond', '#7a2e3a', 'line', { size: 11.5, line: 1.35, gap: 14, margin: 18 }) },
   creative: { key: 'creative', group: 'creative', name: 'Modern Creative', note: 'A bold band across the top.', best: 'Marketing, media and content', header: 'band', caps: false, chips: true, simple: false, design: look('ibm-plex-sans', '#5b4394', 'plain', { size: 10, photo: true }) },
-  elegant: { key: 'elegant', group: 'creative', name: 'Elegant', note: 'Bookish letters and centred headings.', best: 'Writing, fashion and hospitality', header: 'center', caps: false, chips: false, simple: true, design: look('eb-garamond', '#a4501b', 'centered', { size: 12, margin: 21, gap: 18 }) },
+  elegant: { key: 'elegant', group: 'creative', name: 'Elegant', note: 'Bookish letters and centred headings.', best: 'Writing, fashion and hospitality', header: 'center', caps: false, chips: false, simple: true, design: look('eb-garamond', '#a4501b', 'centered', { size: 11.5, line: 1.35, margin: 18, gap: 13 }) },
   contemporary: { key: 'contemporary', group: 'creative', name: 'Contemporary', note: 'Contact details and skills down the side.', best: 'Freelancers and small companies', header: 'left', caps: false, chips: true, simple: false, design: look('source-sans-3', '#0f6b5c', 'plain', { layout: 'left', size: 10.5, margin: 14, photo: true }) },
-  designer: { key: 'designer', group: 'creative', name: 'Designer Portfolio', note: 'Large name, side column on the right.', best: 'Designers, photographers and architects', header: 'split', caps: false, chips: true, simple: false, design: look('libre-franklin', '#1f2937', 'bar', { layout: 'right', size: 9.5, margin: 15, photo: true }) },
-  starter: { key: 'starter', group: 'student', name: 'Student Starter', note: 'Friendly and full, even with little to add.', best: 'School students and first resumes', header: 'tint', caps: false, chips: false, simple: true, design: look('source-sans-3', '#0f6b5c', 'fill', { size: 11.5, gap: 18 }) },
-  graduate: { key: 'graduate', group: 'student', name: 'Graduate', note: 'Tidy, with education up front.', best: 'First full-time job', header: 'rule', caps: false, chips: false, simple: true, design: look('source-sans-3', '#7a2e3a', 'line', { size: 11 }) },
-  internship: { key: 'internship', group: 'student', name: 'Internship Ready', note: 'Side bars point to your projects.', best: 'Internships and campus drives', header: 'left', caps: false, chips: false, simple: true, design: look('ibm-plex-sans', '#1d4e89', 'bar', { size: 10 }) },
-  academic: { key: 'academic', group: 'student', name: 'Academic Focus', note: 'Calm serif text for longer pages.', best: 'Research, scholarships and higher study', header: 'center', caps: false, chips: false, simple: true, design: look('merriweather', '#3f5b33', 'line', { size: 9.5, line: 1.5 }) },
+  designer: { key: 'designer', group: 'creative', name: 'Designer Portfolio', note: 'Large name, side column on the right.', best: 'Designers, photographers and architects', header: 'left', caps: false, chips: true, simple: false, design: look('libre-franklin', '#1f2937', 'bar', { layout: 'right', size: 9.5, margin: 15, photo: true }) },
+  starter: { key: 'starter', group: 'student', name: 'Student Starter', note: 'Friendly and full, even with little to add.', best: 'School students and first resumes', header: 'tint', caps: false, chips: false, simple: true, design: look('source-sans-3', '#0f6b5c', 'fill', { size: 10.5, line: 1.35, margin: 15, gap: 13 }) },
+  graduate: { key: 'graduate', group: 'student', name: 'Graduate', note: 'Dates down the left, like a timeline.', best: 'First full-time job', header: 'rule', caps: false, margin: 'dates', chips: false, simple: true, design: look('source-sans-3', '#7a2e3a', 'line', { size: 10, gap: 13, margin: 15 }) },
+  internship: { key: 'internship', group: 'student', name: 'Internship Ready', note: 'Bold side bars that guide the eye.', best: 'Internships and campus drives', header: 'stripe', caps: false, chips: false, simple: true, design: look('ibm-plex-sans', '#1d4e89', 'bar', { size: 9.5, line: 1.35, margin: 15, gap: 13 }) },
+  academic: { key: 'academic', group: 'student', name: 'Academic Focus', note: 'Section names sit in the left margin.', best: 'Research, scholarships and higher study', header: 'left', caps: false, margin: 'heads', chips: false, simple: true, design: look('merriweather', '#3f5b33', 'plain', { size: 9.5, line: 1.5 }) },
 }
 export const TEMPLATE_LIST = Object.values(TEMPLATES)
 

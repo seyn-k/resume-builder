@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { local, type Saved } from '../lib/db'
+import { upToDate } from '../lib/make'
 import type { Resume } from '../types'
 
 export interface Toast { id: number; text: string; bad?: boolean; action?: { label: string; run: () => void } }
@@ -93,7 +94,7 @@ export async function closeResume() { await saveNow(); set({ open: null, past: [
 /** Shows a newer version from another tab or device, unless there are unsaved edits here. */
 export function replaceOpen(r: Saved) {
   if (unsaved || get().open?.id !== r.id) return false
-  set({ open: r.doc, past: [], future: [] })
+  set({ open: upToDate(r.doc), past: [], future: [] })
   return true
 }
 

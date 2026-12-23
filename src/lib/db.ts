@@ -1,5 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { Resume } from '../types'
+import { upToDate } from './make'
 
 export interface Saved { id: string; doc: Resume; createdAt: number; updatedAt: number; rev?: number; dirty?: boolean }
 interface Schema extends DBSchema {
@@ -27,8 +28,8 @@ export class LocalStore {
     await tx.store.put({ id: doc.id, doc, createdAt: doc.createdAt, updatedAt: doc.updatedAt, rev: old?.rev, dirty: true })
     await tx.done
   }
-  async get(id: string) { return (await this.db()).get('resumes', id) }
-  async list() { return (await (await this.db()).getAll('resumes')).sort((a, b) => b.updatedAt - a.updatedAt) }
+  async get(id: string) { const s = await (await this.db()).get('resumes', id); return s && fresh(s) }
+  async list() { return (await (await this.db()).getAll('resumes')).map(fresh).sort((a, b) => b.updatedAt - a.updatedAt) }
   async remove(id: string) {
     const tx = (await this.db()).transaction(['resumes', 'deletions'], 'readwrite')
     await tx.objectStore('resumes').delete(id)
@@ -69,6 +70,7 @@ export class LocalStore {
     await Promise.all([tx.objectStore('resumes').clear(), tx.objectStore('deletions').clear(), tx.done])
   }
 }
+const fresh = (s: Saved) => ({ ...s, doc: upToDate(s.doc) })
 export const guestStore = new LocalStore(null)
 let active = guestStore
 export const local = () => active

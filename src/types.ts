@@ -3,7 +3,7 @@ export type ListKey =
   | 'experience' | 'education' | 'projects' | 'certifications' | 'internships' | 'achievements' | 'awards' | 'activities'
   | 'volunteer' | 'leadership' | 'publications' | 'research' | 'workshops' | 'memberships' | 'references'
 export type SectionKey = 'summary' | 'skills' | 'languages' | 'hobbies' | ListKey
-export type SkillGroup = 'technical' | 'programming' | 'frameworks' | 'databases' | 'tools' | 'soft' | 'spoken' | 'industry'
+export type SkillGroup = 'technical' | 'programming' | 'frameworks' | 'databases' | 'tools' | 'soft' | 'spoken' | 'industry' | 'other'
 
 /** One job, course, project and so on. Every field is text; bullet lists use one line per bullet. */
 export type Item = { id: string } & Record<string, string>
