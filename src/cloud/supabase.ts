@@ -66,6 +66,21 @@ export async function eraseAccount(userId: string) {
     if (gone.error) throw gone.error
     if (!gone.data.length) throw new Error('Photos could not be deleted.')
   }
+  // Copies behind vision board share links, one folder for each link.
+  const shared = supabase!.storage.from('shared')
+  for (;;) {
+    const { data, error } = await shared.list('', { limit: 100 })
+    if (error && /bucket not found/i.test(error.message)) break
+    if (error) throw error
+    if (!data.length) break
+    for (const folder of data) {
+      const inside = await shared.list(folder.name, { limit: 100 })
+      if (inside.error) throw inside.error
+      const gone = await shared.remove(inside.data.map((f) => `${folder.name}/${f.name}`))
+      if (gone.error) throw gone.error
+      if (!gone.data.length) throw new Error('Shared photos could not be deleted.')
+    }
+  }
   const { error } = await supabase!.rpc('delete_my_account')
   if (error) throw error
 }
